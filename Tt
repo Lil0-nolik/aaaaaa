@@ -1,0 +1,20 @@
+SELECT den_nedeli,
+       COUNT(CASE WHEN obs_yur_lic = true AND obs_fiz_lic = false THEN 1 END) AS tolko_yur,
+       COUNT(CASE WHEN obs_fiz_lic = true AND obs_yur_lic = true THEN 1 END) AS vse_kategorii
+FROM new_table
+GROUP BY den_nedeli
+ORDER BY den_nedeli;
+
+
+
+DELETE FROM new_table
+WHERE vrem_nac_per IS NOT NULL 
+  AND vrem_okon_per IS NOT NULL
+  AND (vrem_okon_per - vrem_nac_per) < '00:30:00';
+
+
+
+
+UPDATE new_table
+SET obs_fiz_lic = true
+WHERE obs_yur_lic = true AND obs_fiz_lic = false;
