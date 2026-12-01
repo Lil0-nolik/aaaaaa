@@ -1,0 +1,7 @@
+INSERT INTO new_table (den_nedeli, vrem_nac_rab, vrem_okon_rab, vrem_nac_per, vrem_okon_per,
+                       kod_otdela, nazvanie, obs_fiz_lic, obs_yur_lic, fun_otd)
+SELECT g.den_nedeli, g.vrem_nac_rab, g.vrem_okon_rab, g.vrem_nac_per, g.vrem_okon_per,
+       o.kod_otdela, o.nazvanie, o.obs_fiz_lic, o.obs_yur_lic, o.fun_otd
+FROM grafik g
+JOIN otdeli o ON g.kod_otdela = o.kod_otdela
+WHERE o.nazvanie LIKE '% %';
