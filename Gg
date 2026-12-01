@@ -1,0 +1,3 @@
+SELECT *
+FROM otdeli
+WHERE obs_fiz_lic = true AND obs_yur_lic = false;
