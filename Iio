@@ -1,0 +1,14 @@
+SELECT g.den_nedeli,
+       g.vrem_nac_rab,
+       g.vrem_okon_rab,
+       g.vrem_nac_per,
+       g.vrem_okon_per,
+       o.kod_otdela,
+       o.nazvanie,
+       o.obs_fiz_lic,
+       o.obs_yur_lic,
+       o.fun_otd
+INTO new_table
+FROM grafik g
+JOIN otdeli o ON g.kod_otdela = o.kod_otdela
+WHERE (g.vrem_okon_rab - g.vrem_nac_rab) > '08:00:00';
