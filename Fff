@@ -1,0 +1,6 @@
+SELECT den_nedeli,
+       vrem_nac_rab,
+       vrem_okon_rab,
+       (vrem_okon_rab - vrem_nac_rab) AS dlitelost
+FROM grafik
+WHERE (vrem_okon_rab - vrem_nac_rab) > '08:00:00';
